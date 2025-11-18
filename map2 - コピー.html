@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>丸亀市の危険箇所マップ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  #map { height: 90vh; width: 100%; }
+
+  /* --- 光るピンのCSS（ここは必ず <style> 内）--- */
+  .glow-marker {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255, 0, 0, 1); /* 光る色（変更可） */
+    box-shadow: 0 0 10px rgba(255, 0, 0, 1);
+    animation: glow 1s infinite alternate;
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 5px rgba(255, 0, 0, 0.5); }
+    100% { box-shadow: 0 0 20px rgba(255, 0, 0, 1); }
+  }
+</style>
+</head>
+<body>
+<h3>丸亀市 通学安全マップ</h3>
+<div id="map"></div>
+
+<script>
+const map = L.map("map").setView([34.2776, 133.7924], 15);
+
+// 国土地理院の地図タイル
+L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png", {
+  maxZoom: 18,
+  attribution: '地図データ：<a href="https://maps.gsi.go.jp/">国土地理院</a>',
+}).addTo(map);
+
+// ピンのアイコン設定
+const greenIcon = L.icon({
+  iconUrl: "https://maps.google.com/mapfiles/ms/icons/green-dot.png",
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+});
+
+const redIcon = L.icon({
+  iconUrl: "https://maps.google.com/mapfiles/ms/icons/red-dot.png",
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+});
+
+const blueIcon = L.icon({
+  iconUrl: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+});
+
+const yellowIcon = L.icon({
+  iconUrl: "https://maps.google.com/mapfiles/ms/icons/yellow-dot.png",
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+});
+
+// --- glowIcon を定義（divIcon を使う） ---
+const glowIcon = L.divIcon({
+  className: 'glow-marker',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10]
+});
+
+// 🟢 学校
+L.marker([34.277636, 133.792488], { icon: greenIcon })
+  .addTo(map)
+  .bindPopup("丸亀城西高校");
+
+// 🔴 赤のピン（配列から生成）
+const redPins = [
+  [34.276574,133.794037],
+  [34.275465,133.792010],
+  [34.287711,133.794320],
+  [34.281139,133.794419],
+  [34.282978,133.793750],
+  [34.271300,133.785397],
+  [34.286131,133.791503],
+  [34.286498,133.793787],
+  [34.287680,133.794313],
+  [34.282164,133.796759],
+  [34.279298,133.798043],
+  [34.275225,133.792836],
+  [34.280302,133.792902],
+  [34.269393,133.798609],
+  [34.271026,133.802453],
+  [34.287021,133.794595],
+  [34.272800,133.796093],
+  [34.281419,133.797252],
+  [34.284179,133.789374],
+  [34.283977,133.798329],
+  [34.283844,133.800971],
+  [34.284045,133.801052],
+  [34.283156,133.801100],
+  [34.281971,133.801282],
+  [34.281777,133.801579],
+];
+
+redPins.forEach(([lat, lon]) => {
+  L.marker([lat, lon], { icon: redIcon })
+    .addTo(map)
+    .bindPopup("見通しの悪い交差点・注意");
+});
+
+// 特別な赤ピン（写真付き）
+L.marker([34.280987,133.794372], { icon: redIcon })
+  .addTo(map)
+  .bindPopup("見通しの悪い交差点・注意<br><br><img src='images/kousaten.jpg' width='300px'>");
+
+L.marker([34.283835,133.793178], { icon: redIcon })
+  .addTo(map)
+  .bindPopup("見通しの悪交差点・注意<br><br><img src='images/image0.jpeg' width='300px'>");
+
+L.marker([34.284045,133.801052], { icon: redIcon })
+  .addTo(map)
+  .bindPopup("見通しの悪い交差点・注意<br><br><img src='images/kousaten7.jpg' width='300px'>");
+
+L.marker([34.281820,133.801504], { icon: redIcon })
+  .addTo(map)
+  .bindPopup("見通しの悪い交差点・注意<br><br><img src='images/kousaten8.jpg' width='300px'>");
+
+L.marker([34.274755,133.794760], { icon: redIcon })
+  .addTo(map)
+  .bindPopup("見通しの悪い交差点・注意<br><br><img src='images/danntotu.jpg' width='300px'>");
+
+// 🔵 青のピン
+const bluePins = [
+  [34.283574,133.793249],
+  [34.279333,133.798027],
+  [34.280706,133.797492],
+  [34.273449,133.801855],
+  [34.273817,133.801610],
+  [34.276540,133.799825],
+  [34.275507,133.800451],
+  [34.277564,133.793534],
+  [34.278957,133.789747],
+  [34.287220,133.793215],
+];
+
+bluePins.forEach(([lat, lon]) => {
+  L.marker([lat, lon], { icon: blueIcon })
+    .addTo(map)
+    .bindPopup("アスファルトの剥がれ・注意");
+});
+
+// 特別な青ピン（写真付き）
+L.marker([34.274022,133.801485], { icon: blueIcon })
+  .addTo(map)
+  .bindPopup("アスファルトの剥がれ・注意<br><br><img src='images/kousaten4.jpg' width='300px'>");
+
+L.marker([34.273589,133.801766], { icon: blueIcon })
+  .addTo(map)
+  .bindPopup("大きい穴・注意<br><br><img src='images/kousaten5.jpg' width='300px'>");
+
+L.marker([34.272481,133.802501], { icon: blueIcon })
+  .addTo(map)
+  .bindPopup("アスファルトの剥がれ・注意<br><br><img src='images/kousaten6.jpg' width='300px'>");
+
+L.marker([34.273272,133.801962], { icon: blueIcon })
+  .addTo(map)
+  .bindPopup("アスファルトの剥がれ・注意<br><br><img src='images/asufaruto1.jpg' width='300px'>");
+
+L.marker([34.281542,133.794349], { icon: blueIcon })
+  .addTo(map)
+  .bindPopup("アスファルトの剥がれ・注意<br><br><img src='images/asufaruto2.jpg' width='300px'>");
+
+L.marker([34.281730,133.794306], { icon: blueIcon })
+  .addTo(map)
+  .bindPopup("アスファルトの剥がれ・注意<br><br><img src='images/asufaruto3.jpg' width='300px'>");
+
+L.marker([34.286610,133.793750], { icon: blueIcon })
+  .addTo(map)
+  .bindPopup("アスファルトの剥がれ・注意<br><br><img src='images/asufaruto5.jpg' width='300px'>");
+
+L.marker([34.282721,133.801177], { icon: blueIcon })
+  .addTo(map)
+  .bindPopup("アスファルトの剥がれ・注意<br><br><img src='images/asufaruto6.jpg' width='300px'>");
+
+L.marker([34.280872,133.802207], { icon: blueIcon })
+  .addTo(map)
+  .bindPopup("アスファルトの剥がれ・注意<br><br><img src='images/asufaruto7.jpg' width='300px'>");
+
+// 🟡 黄色のピン（例）
+L.marker([34.277174,133.798185], { icon: yellowIcon })
+  .addTo(map)
+  .bindPopup("交通量が多い信号のない横断歩道");
+
+L.marker([34.267008,133.800307], { icon: yellowIcon })
+  .addTo(map)
+  .bindPopup("急な坂　雨の日注意");
+
+L.marker([34.271978,133.800078], { icon: yellowIcon })
+  .addTo(map)
+  .bindPopup("滑りやすい側溝　雨の日注意");
+
+L.marker([34.272283,133.799875], { icon: yellowIcon })
+  .addTo(map)
+  .bindPopup("滑りやすい側溝　雨の日注意");
+
+// 特別な黄ピン（写真付き）
+L.marker([34.281830,133.801411], { icon: yellowIcon })
+  .addTo(map)
+  .bindPopup("怪しい公園　夜注意<br><br><img src='images/jinnja.jpg' width='300px'>");
+
+/* ------------------------
+   特定ピンをキーで光らせる処理
+   ------------------------ */
+
+// 光らせたいマーカーを変数で作成（既に同座標の赤ピンがある場合は重複できるが、
+// ここでは同座標で別変数にして操作できるようにしています）
+const markerA = L.marker([34.287711, 133.794320], { icon: redIcon }).addTo(map).bindPopup("Fで光るピンA");
+const markerB = L.marker([34.281139, 133.794419], { icon: redIcon }).addTo(map).bindPopup("Fで光るピンB");
+const markerC = L.marker([34.284045, 133.801052], { icon: redIcon }).addTo(map).bindPopup("Fで光るピンC");
+const markerD = L.marker([34.281820, 133.801504], { icon: redIcon }).addTo(map).bindPopup("Fで光るピンD");
+const markerE = L.marker([34.283835, 133.793178], { icon: redIcon }).addTo(map).bindPopup("Fで光るピンE");
+const markerF = L.marker([34.280987, 133.794372], { icon: redIcon }).addTo(map).bindPopup("Fで光るピンF");
+
+
+// 配列でまとめる（Fキーでまとめて光らせる例）
+const markersToGlow = [markerA, markerB, markerC, markerD, markerE, markerF];
+
+// Gキーで元のアイコン（ここでは redIcon）に戻すために保持しておく
+const originalIcons = new Map();
+markersToGlow.forEach(m => originalIcons.set(m._leaflet_id, redIcon));
+
+// キー押下で切り替え（1つのイベントリスナーに統一）
+document.addEventListener("keydown", function(event) {
+  if (event.key === "f" || event.key === "F") {
+    markersToGlow.forEach(m => m.setIcon(glowIcon));
+  }
+  if (event.key === "g" || event.key === "G") {
+    markersToGlow.forEach(m => m.setIcon(redIcon));
+  }
+});
+
+</script>
+</body>
+</html>
